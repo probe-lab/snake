@@ -26,8 +26,12 @@ cmd.parse(app.isPackaged ? process.argv.slice(1) : process.argv.slice(2))
 
 const pearStore = cmd.flags.storage
 const updates = cmd.flags.updates
+const devStore = path.join(os.tmpdir(), 'pear', appName)
 
+// In development the Electron data goes into the storage dir too, as with
+// --storage, so `npm run clean` removes all state
 if (pearStore) app.setPath('userData', pearStore)
+else if (!app.isPackaged) app.setPath('userData', devStore)
 
 ipcMain.on('pkg', (evt) => {
   evt.returnValue = pkg
@@ -54,7 +58,7 @@ function getWorker(specifier) {
     console.log('pear store: ' + pearStore)
     dir = pearStore
   } else if (appPath === null) {
-    dir = path.join(os.tmpdir(), 'pear', appName)
+    dir = devStore
   } else {
     const isSnap = !!process.env.SNAP_USER_COMMON
     const linuxConfigHome = process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config')

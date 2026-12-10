@@ -16,6 +16,7 @@
     "lint": "prettier --check . && lunte",
     "format": "prettier --write . && lunte --fix",
     "start": "electron-forge start -- --no-updates",
+    "clean": "node -e \"const p = require('path'); const dir = process.argv[1] || p.join(require('os').tmpdir(), 'pear', require('./package.json').productName); require('fs').rmSync(dir, { recursive: true, force: true }); console.log('removed ' + dir)\"",
     "package": "electron-forge package",
     "make": "electron-forge make",
     "make:darwin": "electron-forge make --platform=darwin",
