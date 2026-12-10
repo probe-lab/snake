@@ -5,6 +5,7 @@ const goodbye = require('graceful-goodbye')
 const FramedStream = require('framed-stream')
 const PearMetrics = require('pear-metrics')
 const crypto = require('hypercore-crypto')
+const IdEnc = require('hypercore-id-encoding')
 const b4a = require('b4a')
 const path = require('bare-path')
 const { isBareKit } = require('which-runtime')
@@ -60,8 +61,7 @@ const metrics = pkg.metrics?.token
     })
   : null
 
-if (metrics) metrics.on('sample', (sample) => send({ type: 'metricsSample', sample }))
-else console.warn('pear-metrics: no token in package.json, metrics are off')
+if (!metrics) console.warn('pear-metrics: no token in package.json, metrics are off')
 
 let joined = null
 let announceRetry = null
@@ -159,7 +159,13 @@ pipe.on('data', async (data) => {
       peer.write(msg.data)
     }
   } else if (msg.type === 'metrics' && metrics) {
-    enqueue(() => (msg.enabled ? metrics.enable() : metrics.disable()))
+    enqueue(async () => {
+      if (msg.enabled) await metrics.enable()
+      else await metrics.disable()
+      // The install ID is the key of the install's log, as the collector shows it
+      const id = metrics.key ? IdEnc.encode(metrics.key) : null
+      send({ type: 'metricsStatus', enabled: metrics.enabled, id })
+    })
   } else if (msg.type === 'applyUpdate') {
     try {
       await pear.ready()

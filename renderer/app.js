@@ -98,8 +98,9 @@ bridge.onWorkerIPC(WORKER, (data) => {
       return
     }
     game.applyPeerState(state)
-  } else if (msg.type === 'metricsSample') {
-    console.log('metrics sample', JSON.stringify(msg.sample))
+  } else if (msg.type === 'metricsStatus') {
+    if (msg.enabled) console.log('metrics: on, install ID ' + msg.id)
+    else console.log('metrics: off, samples on this device deleted')
   } else if (msg.type === 'update') {
     document.querySelector('#peers-count').textContent = msg.connections
   }
@@ -117,7 +118,9 @@ document.querySelector('#join-game-topic').addEventListener('input', (e) => {
 const metricsOptIn = document.querySelector('#metrics-opt-in')
 metricsOptIn.checked = localStorage.getItem('metrics-opt-in') === 'true'
 if (metricsOptIn.checked) sendToWorker({ type: 'metrics', enabled: true })
+else console.log('metrics: off, not opted in')
 metricsOptIn.addEventListener('change', (e) => {
+  console.log('metrics: opt-' + (e.target.checked ? 'in' : 'out'))
   localStorage.setItem('metrics-opt-in', String(e.target.checked))
   sendToWorker({ type: 'metrics', enabled: e.target.checked })
 })
