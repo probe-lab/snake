@@ -3,9 +3,6 @@
   "productName": "Snake",
   "version": "1.0.0",
   "upgrade": "pear://huezbke3irkuyi564cpz1ncfgk39eozwqxyihes5ymyy71i5589y",
-  "metrics": {
-    "token": ""
-  },
   "description": "P2P multiplayer snake game",
   "license": "Apache-2.0",
   "author": "Holepunch Inc.",

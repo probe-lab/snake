@@ -9,7 +9,7 @@ const IdEnc = require('hypercore-id-encoding')
 const b4a = require('b4a')
 const path = require('bare-path')
 const { isBareKit } = require('which-runtime')
-const pkg = require('../package.json')
+const config = require('../pear.json')
 
 // On desktop, Bare.argv starts with the executable path (argv[0]) and the
 // worker entry path (argv[1]); on mobile (BareKit) the passed args land at
@@ -48,20 +48,20 @@ pear.updater.on('updated', () => send({ type: 'updated' }))
 
 const gameSwarm = new Hyperswarm()
 
-// Off until the user opts in. Needs the app token in package.json
+// Off until the user opts in. Needs the app token in pear.json
 // (metrics.token). Measures both swarms and sends over the updater swarm's DHT
 // node, so the sending does not show in the game swarm's numbers.
-const metrics = pkg.metrics?.token
+const metrics = config.metrics?.token
   ? new PearMetrics({
       swarms: { game: gameSwarm, updater: updaterSwarm },
       version: updaterConfig.version,
       storage: path.join(updaterConfig.dir, 'pear-metrics'),
-      token: pkg.metrics.token,
+      token: config.metrics.token,
       dht: updaterSwarm.dht
     })
   : null
 
-if (!metrics) console.warn('pear-metrics: no token in package.json, metrics are off')
+if (!metrics) console.warn('pear-metrics: no token in pear.json, metrics are off')
 
 let joined = null
 let announceRetry = null
