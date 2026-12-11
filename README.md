@@ -55,7 +55,7 @@ To start again without the state of the last run, remove the storage dir. `npm r
 
 [pear-metrics](https://github.com/probe-lab/pear-metrics) samples the game swarm, the updater swarm and the worker's event loop. It is off until you tick **Opt into metrics collection**. The choice is saved, so it stays on after a restart until you untick the box. Once a minute it stores a sample, sealed so that only the collector can read it, and sends it to the blind peers in the app token. The developer tools console of the window shows each opt-in and opt-out. When metrics start, it also shows the install ID: the key of this install's log, as the collector shows it. A new opt-in after an opt-out gives a new install ID.
 
-Metrics need the app token from `pear-metrics-collector --init` in `metrics.token` in `package.json`. Without a token the checkbox does nothing.
+Metrics need the app token from `pear-metrics-collector --init` in `metrics.token` in `pear.json`. Without a token the checkbox does nothing.
 
 Unticking the checkbox deletes the samples that are stored on this device. Closing the app keeps them.
 

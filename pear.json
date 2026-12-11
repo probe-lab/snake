@@ -9,5 +9,8 @@
     ],
     "namespace": "holepunchto/snake",
     "quorum": 3
+  },
+  "metrics": {
+    "token": ""
   }
 }
