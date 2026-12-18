@@ -48,7 +48,7 @@ pear.updater.on('updated', () => send({ type: 'updated' }))
 
 const gameSwarm = new Hyperswarm()
 
-// Off until the user opts in. Needs the app token in pear.json
+// Off until the user opts in. Needs the metrics token in pear.json
 // (metrics.token). Measures both swarms and sends over the updater swarm's DHT
 // node, so the sending does not show in the game swarm's numbers.
 const metrics = config.metrics?.token
